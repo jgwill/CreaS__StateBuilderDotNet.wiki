@@ -1,22 +1,27 @@
-Welcome to the CreaS__StateBuilderDotNet wiki!
+Welcome to the CreaS  wiki!
 
 
 the first feature adds Event handlers and event to the feeded class.
-The partial method body can be used to extend.
+The GOAL : Extension :)
+
+The partial method body can be declared and used to extend the SM.
 
 
-        public event DiagnoseSuccessEventHandler DiagnoseSuccessEvent;
-
-        public delegate void DiagnoseSuccessEventHandler(object sender, EventArgs e);
-        
-
-        
-        // -------------DiagnoseSuccess------------
+      // DELEGATE  for :SpinningDoneEvent
+        public delegate void SpinningDoneEventHandler(object sender, EventArgs e);
+        // use to register event SpinningDoneEvent
+        public event SpinningDoneEventHandler SpinningDoneEvent;
+        // -------------SpinningDone------------
         // --------------------------------
-        public void DiagnoseSuccess() {
-            context.DiagnoseSuccess();
-            this.DiagnoseSuccessEvent(this, new EventArgs());
-            this.OnDiagnoseSuccess();
+        public void SpinningDone()
+        {
+            this.OnPreSpinningDone();
+            context.SpinningDone();
+            this.SpinningDoneEvent(this, new EventArgs());
+            this.OnPostSpinningDone();
         }
-        
-        partial void OnDiagnoseSuccess() ;
+
+        // Extension method for SpinningDone
+        partial void OnPostSpinningDone();
+
+        partial void OnPreSpinningDone();
