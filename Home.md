@@ -8,5 +8,14 @@ the first feature adds Event handlers and event to the feeded class.
 
         public delegate void DiagnoseSuccessEventHandler(object sender, EventArgs e);
         
-//this is called within the feeded event
+
+        
+        // -------------DiagnoseSuccess------------
+        // --------------------------------
+        public void DiagnoseSuccess() {
+            context.DiagnoseSuccess();
+            this.DiagnoseSuccessEvent(this, new EventArgs());
             this.OnDiagnoseSuccess();
+        }
+        
+        partial void OnDiagnoseSuccess() ;
