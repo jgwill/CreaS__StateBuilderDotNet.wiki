@@ -2,6 +2,7 @@ Welcome to the CreaS__StateBuilderDotNet wiki!
 
 
 the first feature adds Event handlers and event to the feeded class.
+The partial method body can be used to extend.
 
 
         public event DiagnoseSuccessEventHandler DiagnoseSuccessEvent;
